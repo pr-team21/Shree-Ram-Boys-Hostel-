@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Ram Boys Hostel</title>
+
+  <!-- PWA Setup -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .active-tab { background-color: #4f46e5; color: #fff; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Install App Banner -->
+  <div id="installBanner" class="hidden fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:w-96 bg-indigo-700 text-white p-4 rounded-2xl shadow-2xl z-50 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <i class="fa-solid fa-mobile-screen-button text-2xl text-amber-300"></i>
+      <div>
+        <p class="font-bold text-sm">Install SR Hostel App</p>
+        <p class="text-xs text-indigo-100">Add to your phone home screen</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="installAppBtn" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs px-3 py-2 rounded-lg transition">Install</button>
+      <button onclick="document.getElementById('installBanner').classList.add('hidden')" class="text-indigo-200 hover:text-white text-sm px-1"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="bg-gradient-to-r from-indigo-700 via-purple-700 to-indigo-800 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <!-- Colorful Hostel Building SVG Logo -->
+        <svg class="w-11 h-11 shrink-0 drop-shadow" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#FFFFFF"/>
+          <path d="M12 24L32 10L52 24V52H12V24Z" fill="#4F46E5"/>
+          <path d="M10 24L32 8L54 24H48L32 12L16 24H10Z" fill="#F59E0B"/>
+          <rect x="18" y="26" width="8" height="8" rx="1.5" fill="#FDE68A"/>
+          <rect x="28" y="26" width="8" height="8" rx="1.5" fill="#93C5FD"/>
+          <rect x="38" y="26" width="8" height="8" rx="1.5" fill="#FDE68A"/>
+          <rect x="18" y="38" width="8" height="8" rx="1.5" fill="#93C5FD"/>
+          <rect x="38" y="38" width="8" height="8" rx="1.5" fill="#93C5FD"/>
+          <path d="M27 52V40C27 38.3 28.3 37 30 37H34C35.7 37 37 38.3 37 40V52H27Z" fill="#EC4899"/>
+          <rect x="8" y="51" width="48" height="4" rx="2" fill="#10B981"/>
+        </svg>
+        <div>
+          <h1 id="navHostelName" class="font-extrabold text-lg leading-tight tracking-tight">Shree Ram Boys Hostel</h1>
+          <p class="text-[11px] text-indigo-100 hidden sm:block">Patna, Bihar</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="headerInstallBtn" onclick="triggerInstall()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold text-xs px-3 py-1.5 rounded-lg transition items-center gap-1">
+          <i class="fa-solid fa-download"></i> App
+        </button>
+        <button id="logoutBtn" onclick="logout()" class="hidden bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- ================= HOME PAGE ================= -->
+    <section id="view-home" class="fade-in">
+      <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+        <div class="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-white px-6 py-12 text-center relative">
+          <div class="inline-flex items-center justify-center bg-white/15 backdrop-blur-sm p-4 rounded-2xl mb-4 shadow-inner">
+            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="56" height="56" rx="14" fill="#FFFFFF"/>
+              <path d="M12 24L32 10L52 24V52H12V24Z" fill="#4F46E5"/>
+              <path d="M10 24L32 8L54 24H48L32 12L16 24H10Z" fill="#F59E0B"/>
+              <rect x="18" y="26" width="8" height="8" rx="1.5" fill="#FDE68A"/>
+              <rect x="28" y="26" width="8" height="8" rx="1.5" fill="#93C5FD"/>
+              <rect x="38" y="26" width="8" height="8" rx="1.5" fill="#FDE68A"/>
+              <rect x="18" y="38" width="8" height="8" rx="1.5" fill="#93C5FD"/>
+              <rect x="38" y="38" width="8" height="8" rx="1.5" fill="#93C5FD"/>
+              <path d="M27 52V40C27 38.3 28.3 37 30 37H34C35.7 37 37 38.3 37 40V52H27Z" fill="#EC4899"/>
+              <rect x="8" y="51" width="48" height="4" rx="2" fill="#10B981"/>
+            </svg>
+          </div>
+          <h2 id="homeHostelName" class="text-3xl sm:text-5xl font-black tracking-tight drop-shadow-sm">Shree Ram Boys Hostel</h2>
+          <p id="homeHostelAddress" class="mt-3 text-base sm:text-lg text-indigo-50 max-w-2xl mx-auto font-medium">
+            <i class="fa-solid fa-location-dot text-amber-300 mr-1.5"></i>Paradise Market, Kasturi Jewellers, Gandhi Maidan Gate no 7, Patna, Bihar
+          </p>
+          <p id="homeHostelExtra" class="mt-2 text-sm text-indigo-100 max-w-xl mx-auto">Safe, clean, and comfortable accommodation with healthy mess food & 24x7 Wi-Fi.</p>
+        </div>
+
+        <div class="p-8 flex flex-col sm:flex-row justify-center items-center gap-4 bg-slate-50">
+          <button onclick="openStudentLoginModal()" class="w-full sm:w-64 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3 text-lg">
+            <i class="fa-solid fa-user-graduate text-xl"></i> Login As Student
+          </button>
+          <button onclick="openWardenLoginModal()" class="w-full sm:w-64 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3 text-lg">
+            <i class="fa-solid fa-user-shield text-xl"></i> Login As Warden
+          </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 bg-white border-t border-slate-100 text-center">
+          <div class="p-3 rounded-xl bg-indigo-50">
+            <i class="fa-solid fa-bed text-indigo-600 text-2xl mb-1"></i>
+            <p class="font-bold text-slate-800 text-sm">Furnished Rooms</p>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50">
+            <i class="fa-solid fa-utensils text-emerald-600 text-2xl mb-1"></i>
+            <p class="font-bold text-slate-800 text-sm">Healthy Mess</p>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50">
+            <i class="fa-solid fa-wifi text-amber-600 text-2xl mb-1"></i>
+            <p class="font-bold text-slate-800 text-sm">High-Speed Wi-Fi</p>
+          </div>
+          <div class="p-3 rounded-xl bg-pink-50">
+            <i class="fa-solid fa-shield-halved text-pink-600 text-2xl mb-1"></i>
+            <p class="font-bold text-slate-800 text-sm">Safe & Secure</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WARDEN DASHBOARD ================= -->
+    <section id="view-warden" class="hidden fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-2xl font-extrabold text-indigo-900"><i class="fa-solid fa-user-shield mr-2 text-indigo-600"></i>Warden Control Panel</h2>
+          <p class="text-sm text-slate-500">Manage students, rooms, mess menu, fees & notices</p>
+        </div>
+        <button onclick="openEditHomeModal()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm px-4 py-2 rounded-xl shadow flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square"></i> Edit Homepage Info
+        </button>
+      </div>
+
+      <!-- Warden Navigation Tabs -->
+      <div class="flex overflow-x-auto gap-2 pb-2 mb-5">
+        <button onclick="switchWardenTab('overview')" data-wtab="overview" class="wtab-btn active-tab shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200 transition"><i class="fa-solid fa-chart-pie mr-1.5"></i>Overview</button>
+        <button onclick="switchWardenTab('students')" data-wtab="students" class="wtab-btn shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200 transition"><i class="fa-solid fa-users mr-1.5"></i>Students</button>
+        <button onclick="switchWardenTab('past')" data-wtab="past" class="wtab-btn shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200 transition"><i class="fa-solid fa-clock-rotate-left mr-1.5"></i>Past Students</button>
+        <button onclick="switchWardenTab('rooms')" data-wtab="rooms" class="wtab-btn shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200 transition"><i class="fa-solid fa-door-open mr-1.5"></i>Rooms & Beds</button>
+        <button onclick="switchWardenTab('fees')" data-wtab="fees" class="wtab-btn shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200 transition"><i class="fa-solid fa-indian-rupee-sign mr-1.5"></i>Fees Tracker</button>
+        <button onclick="switchWardenTab('mess')" data-wtab="mess" class="wtab-btn shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200 transition"><i class="fa-solid fa-utensils mr-1.5"></i>Mess Menu</button>
+        <button onclick="switchWardenTab('notices')" data-wtab="notices" class="wtab-btn shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200 transition"><i class="fa-solid fa-bullhorn mr-1.5"></i>Notices</button>
+      </div>
+
+      <!-- Warden Overview -->
+      <div id="wtab-overview" class="wtab-content">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-indigo-600">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Active Students</p>
+            <p id="statTotalStudents" class="text-3xl font-black text-indigo-700 mt-1">0</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-emerald-500">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Available Beds</p>
+            <p id="statAvailBeds" class="text-3xl font-black text-emerald-600 mt-1">0</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-rose-500">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Booked Beds</p>
+            <p id="statBookedBeds" class="text-3xl font-black text-rose-600 mt-1">0</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-amber-500">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Active Notices</p>
+            <p id="statTotalNotices" class="text-3xl font-black text-amber-600 mt-1">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warden Students -->
+      <div id="wtab-students" class="wtab-content hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+            <div>
+              <h3 class="font-bold text-lg text-slate-800">Manage Active Students</h3>
+              <p class="text-xs text-slate-500">Click on any student's name to view their individual payment history</p>
+            </div>
+            <button onclick="openStudentModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm px-4 py-2 rounded-xl shadow flex items-center gap-2">
+              <i class="fa-solid fa-plus"></i> Add New Student
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[820px]">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
+                  <th class="p-3 rounded-tl-xl">Photo</th>
+                  <th class="p-3">Student & Father</th>
+                  <th class="p-3">Phone</th>
+                  <th class="p-3">Aadhaar No.</th>
+                  <th class="p-3">Room / Bed</th>
+                  <th class="p-3">Address</th>
+                  <th class="p-3 rounded-tr-xl text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="wardenStudentsList" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warden Past Students -->
+      <div id="wtab-past" class="wtab-content hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <div class="mb-4">
+            <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-clock-rotate-left text-slate-500 mr-2"></i>Past Students</h3>
+            <p class="text-xs text-slate-500">Students who have left the hostel, saved with their left date & full payment history. Click any student to view their payment history.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[780px]">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
+                  <th class="p-3 rounded-tl-xl">Photo</th>
+                  <th class="p-3">Student & Father</th>
+                  <th class="p-3">Phone</th>
+                  <th class="p-3">Last Room / Bed</th>
+                  <th class="p-3">Left Date</th>
+                  <th class="p-3">Address</th>
+                  <th class="p-3 rounded-tr-xl text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="wardenPastStudentsList" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warden Rooms -->
+      <div id="wtab-rooms" class="wtab-content hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-4">
+          <h3 class="font-bold text-lg text-slate-800 mb-3">Add New Room</h3>
+          <form onsubmit="addRoom(event)" class="flex flex-wrap gap-3 items-end">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Room Number</label>
+              <input id="newRoomNum" required placeholder="e.g. 104" class="border border-slate-300 rounded-xl px-3 py-2 text-sm w-36 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Number of Beds</label>
+              <input id="newRoomBeds" type="number" min="1" max="10" required value="3" class="border border-slate-300 rounded-xl px-3 py-2 text-sm w-28 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-4 py-2 rounded-xl shadow">
+              <i class="fa-solid fa-plus mr-1"></i> Add Room
+            </button>
+          </form>
+        </div>
+        <div id="wardenRoomsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Warden Fees -->
+      <div id="wtab-fees" class="wtab-content hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-5">
+          <h3 class="font-bold text-lg text-slate-800 mb-3">Record / Update Student Fee</h3>
+          <form onsubmit="saveFeeRecord(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Student</label>
+              <select id="feeStudentId" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Month</label>
+              <input id="feeMonth" type="month" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (₹)</label>
+              <input id="feeAmount" type="number" required placeholder="5000" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+              <select id="feeStatus" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                <option value="Paid">Paid</option>
+                <option value="Due">Due</option>
+              </select>
+            </div>
+            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm px-4 py-2 rounded-xl shadow">Save Fee</button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <h3 class="font-bold text-lg text-slate-800 mb-3">Payment History</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 text-xs uppercase">
+                  <th class="p-3 rounded-tl-xl">Student</th>
+                  <th class="p-3">Month</th>
+                  <th class="p-3">Amount</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3">Date</th>
+                  <th class="p-3 rounded-tr-xl text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="wardenFeesList" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warden Mess Menu -->
+      <div id="wtab-mess" class="wtab-content hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <h3 class="font-bold text-lg text-slate-800 mb-4">Update Weekly Mess Menu</h3>
+          <div id="wardenMessForm" class="space-y-3"></div>
+          <button onclick="saveMessMenu()" class="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow">
+            <i class="fa-solid fa-floppy-disk mr-1.5"></i> Save Mess Menu
+          </button>
+        </div>
+      </div>
+
+      <!-- Warden Notices -->
+      <div id="wtab-notices" class="wtab-content hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-5">
+          <h3 class="font-bold text-lg text-slate-800 mb-3" id="noticeFormTitle">Post New Notice</h3>
+          <form onsubmit="saveNotice(event)" class="space-y-3">
+            <input type="hidden" id="editNoticeId" />
+            <input id="noticeTitle" required placeholder="Notice Title" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+            <textarea id="noticeBody" required rows="3" placeholder="Write notice message for all students..." class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+            <div class="flex gap-2">
+              <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm px-5 py-2 rounded-xl shadow">Publish Notice</button>
+              <button type="button" onclick="resetNoticeForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-sm px-4 py-2 rounded-xl">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div id="wardenNoticesList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ================= STUDENT DASHBOARD ================= -->
+    <section id="view-student" class="hidden fade-in">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-2xl p-5 mb-5 shadow-md flex items-center gap-4">
+        <img id="stuDashPhoto" src="" alt="Student" class="w-16 h-16 rounded-full object-cover border-2 border-white shadow bg-white" />
+        <div>
+          <h2 id="stuDashName" class="text-2xl font-extrabold">Student Name</h2>
+          <p id="stuDashSub" class="text-sm text-emerald-100">Room & Bed Details</p>
+        </div>
+      </div>
+
+      <!-- Student Tabs -->
+      <div class="flex overflow-x-auto gap-2 pb-2 mb-5">
+        <button onclick="switchStudentTab('profile')" data-stab="profile" class="stab-btn active-tab shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200"><i class="fa-solid fa-id-card mr-1.5"></i>My Profile</button>
+        <button onclick="switchStudentTab('rooms')" data-stab="rooms" class="stab-btn shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200"><i class="fa-solid fa-bed mr-1.5"></i>Available Rooms</button>
+        <button onclick="switchStudentTab('mess')" data-stab="mess" class="stab-btn shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200"><i class="fa-solid fa-utensils mr-1.5"></i>Mess Menu</button>
+        <button onclick="switchStudentTab('fees')" data-stab="fees" class="stab-btn shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200"><i class="fa-solid fa-receipt mr-1.5"></i>My Fees</button>
+        <button onclick="switchStudentTab('notices')" data-stab="notices" class="stab-btn shrink-0 px-4 py-2.5 rounded-xl font-semibold text-sm bg-white shadow-sm border border-slate-200"><i class="fa-solid fa-bullhorn mr-1.5"></i>Notices</button>
+      </div>
+
+      <div id="stab-profile" class="stab-content">
+        <div id="stuProfileCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+      <div id="stab-rooms" class="stab-content hidden">
+        <div id="stuRoomsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+      <div id="stab-mess" class="stab-content hidden">
+        <div id="stuMessList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+      <div id="stab-fees" class="stab-content hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[480px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-xs uppercase">
+                <th class="p-3 rounded-tl-xl">Month</th>
+                <th class="p-3">Amount</th>
+                <th class="p-3">Status</th>
+                <th class="p-3 rounded-tr-xl">Date</th>
+              </tr>
+            </thead>
+            <tbody id="stuFeesList" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="stab-notices" class="stab-content hidden">
+        <div id="stuNoticesList" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-4 border-t border-slate-200 bg-white">
+    &copy; <span id="footerYear"></span> <span id="footerHostelName">Shree Ram Boys Hostel</span>. All rights reserved.
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Warden Login Modal -->
+  <div id="modal-warden-login" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 fade-in">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-lg text-indigo-900"><i class="fa-solid fa-lock mr-2 text-indigo-600"></i>Warden Login</h3>
+        <button onclick="closeModal('modal-warden-login')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleWardenLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Enter Warden Password</label>
+          <input id="wardenPwdInput" type="password" required placeholder="Password" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 outline-none" />
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl shadow">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Login Modal -->
+  <div id="modal-student-login" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 fade-in">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-lg text-emerald-900"><i class="fa-solid fa-user-graduate mr-2 text-emerald-600"></i>Student Login</h3>
+        <button onclick="closeModal('modal-student-login')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleStudentLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name (as saved by Warden)</label>
+          <input id="stuLoginName" required placeholder="e.g. Rahul Kumar" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Mobile Number</label>
+          <input id="stuLoginPhone" required placeholder="e.g. 9876543210" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl shadow">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Student Modal -->
+  <div id="modal-student-form" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 my-8 fade-in">
+      <div class="flex justify-between items-center mb-4">
+        <h3 id="studentModalTitle" class="font-bold text-lg text-indigo-900">Add New Student</h3>
+        <button onclick="closeModal('modal-student-form')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="saveStudent(event)" class="space-y-3">
+        <input type="hidden" id="editStuId" />
+        <div class="flex items-center gap-4">
+          <img id="stuPhotoPreview" src="https://ui-avatars.com/api/?name=Student&background=4f46e5&color=fff" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-200" />
+          <div class="flex-1">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Student Photo (Optional)</label>
+            <input id="stuPhotoInput" type="file" accept="image/*" onchange="previewStuPhoto(event)" class="text-xs w-full" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name *</label>
+            <input id="stuName" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Father's Name *</label>
+            <input id="stuFather" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Mobile Number *</label>
+            <input id="stuPhone" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Aadhaar Number</label>
+            <input id="stuAadhaar" placeholder="[Aadhaar Redacted]" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Select Available Room & Bed *</label>
+          <select id="stuRoomBed" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Home Address *</label>
+          <textarea id="stuAddress" required rows="2" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl shadow mt-2">Save Student</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Individual Student Payment History Modal -->
+  <div id="modal-student-payments" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl p-6 my-8 fade-in">
+      <div class="flex justify-between items-center mb-4">
+        <div class="flex items-center gap-3">
+          <img id="payModalPhoto" src="" class="w-12 h-12 rounded-full object-cover border-2 border-indigo-200" />
+          <div>
+            <h3 id="payModalName" class="font-extrabold text-lg text-indigo-900">Student Name</h3>
+            <p id="payModalSub" class="text-xs text-slate-500">Payment History</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-student-payments')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          <p class="text-[11px] font-semibold text-emerald-700 uppercase">Total Paid</p>
+          <p id="payModalTotalPaid" class="text-xl font-black text-emerald-700">₹0</p>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+          <p class="text-[11px] font-semibold text-rose-700 uppercase">Total Due</p>
+          <p id="payModalTotalDue" class="text-xl font-black text-rose-700">₹0</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-left border-collapse min-w-[420px]">
+          <thead>
+            <tr class="bg-slate-100 text-slate-600 text-xs uppercase">
+              <th class="p-3">Month</th>
+              <th class="p-3">Amount</th>
+              <th class="p-3">Status</th>
+              <th class="p-3">Date</th>
+            </tr>
+          </thead>
+          <tbody id="payModalBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Homepage Info Modal -->
+  <div id="modal-edit-home" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 fade-in">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-lg text-amber-800"><i class="fa-solid fa-pen-to-square mr-2"></i>Edit Homepage Details</h3>
+        <button onclick="closeModal('modal-edit-home')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="saveHomeInfo(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Hostel Name</label>
+          <input id="editHomeName" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Address</label>
+          <textarea id="editHomeAddress" required rows="2" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Tagline / Extra Details</label>
+          <textarea id="editHomeExtra" rows="2" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl shadow">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = 'sr_hostel_db_v2';
+    const SESSION_KEY = 'sr_hostel_session_v2';
+    const DEFAULT_AVATAR = (name) => `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'Student')}&background=4f46e5&color=fff`;
+
+    let tempStuPhoto = '';
+
+    const defaultDB = {
+      home: {
+        name: 'Shree Ram Boys Hostel',
+        address: 'Paradise Market, Kasturi Jewellers, Gandhi Maidan Gate no 7, Patna, Bihar',
+        extra: 'Safe, clean, and comfortable accommodation with healthy mess food & 24x7 Wi-Fi.'
+      },
+      rooms: [
+        { roomNo: '101', beds: [{ bedNo: 1, booked: true }, { bedNo: 2, booked: false }, { bedNo: 3, booked: false }] },
+        { roomNo: '102', beds: [{ bedNo: 1, booked: true }, { bedNo: 2, booked: false }] },
+        { roomNo: '103', beds: [{ bedNo: 1, booked: false }, { bedNo: 2, booked: false }, { bedNo: 3, booked: false }] }
+      ],
+      students: [
+        {
+          id: 's1', name: 'Rahul Kumar', father: 'Ramesh Prasad', phone: '9876543210',
+          aadhaar: '[Aadhaar Redacted]', address: 'Kankarbagh, Patna', roomNo: '101', bedNo: 1, photo: ''
+        },
+        {
+          id: 's2', name: 'Amit Singh', father: 'Suresh Singh', phone: '9123456789',
+          aadhaar: '[Aadhaar Redacted]', address: 'Boring Road, Patna', roomNo: '102', bedNo: 1, photo: ''
+        }
+      ],
+      pastStudents: [],
+      fees: [
+        { id: 'f1', studentId: 's1', month: '2026-12', amount: 5500, status: 'Paid', date: '2026-12-05' },
+        { id: 'f2', studentId: 's2', month: '2026-12', amount: 5500, status: 'Due', date: '2026-12-01' }
+      ],
+      mess: {
+        Monday: 'Poha, Tea | Dal, Rice, Aloo Gobhi | Roti, Paneer Curry',
+        Tuesday: 'Paratha, Sabji | Rajma Chawal | Roti, Mix Veg',
+        Wednesday: 'Idli Sambhar | Kadhi Chawal | Roti, Egg/Paneer Curry',
+        Thursday: 'Puri Sabji | Dal Tadka, Rice | Roti, Bhindi Fry',
+        Friday: 'Bread Omelette/Jam | Chole Chawal | Roti, Matar Paneer',
+        Saturday: 'Aloo Paratha | Khichdi, Chokha | Roti, Soyabean Curry',
+        Sunday: 'Chole Bhature | Veg Pulao, Raita | Special Thali'
+      },
+      notices: [
+        { id: 'n1', title: 'Welcome to Shree Ram Boys Hostel', body: 'All students are requested to pay monthly hostel fees before the 5th of every month.', date: '2026-12-01' }
+      ]
+    };
+
+    function getDB() {
+      const saved = localStorage.getItem(DB_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed.pastStudents)) parsed.pastStudents = [];
+        return parsed;
+      }
+      localStorage.setItem(DB_KEY, JSON.stringify(defaultDB));
+      return JSON.parse(JSON.stringify(defaultDB));
+    }
+    function saveDB(db) { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+    function getSession() {
+      const s = localStorage.getItem(SESSION_KEY);
+      return s ? JSON.parse(s) : null;
+    }
+    function setSession(s) {
+      if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else localStorage.removeItem(SESSION_KEY);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function renderHomeInfo() {
+      const db = getDB();
+      document.getElementById('navHostelName').textContent = db.home.name;
+      document.getElementById('homeHostelName').textContent = db.home.name;
+      document.getElementById('homeHostelAddress').innerHTML = `<i class="fa-solid fa-location-dot text-amber-300 mr-1.5"></i>${db.home.address}`;
+      document.getElementById('homeHostelExtra').textContent = db.home.extra || '';
+      document.getElementById('footerHostelName').textContent = db.home.name;
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+    }
+
+    function showView(view) {
+      ['view-home', 'view-warden', 'view-student'].forEach(v => document.getElementById(v).classList.add('hidden'));
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.toggle('hidden', view === 'home');
+      if (view === 'warden') renderWardenDashboard();
+      if (view === 'student') renderStudentDashboard();
+    }
+
+    function goHome() {
+      const s = getSession();
+      if (!s) showView('home');
+    }
+
+    function logout() {
+      setSession(null);
+      showView('home');
+    }
+
+    // ---- Auth ----
+    function openWardenLoginModal() {
+      document.getElementById('wardenPwdInput').value = '';
+      openModal('modal-warden-login');
+    }
+    function handleWardenLogin(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('wardenPwdInput').value.trim();
+      if (pwd === '54321') {
+        setSession({ role: 'warden' });
+        closeModal('modal-warden-login');
+        showView('warden');
+      } else {
+        alert('Incorrect password! Please try again.');
+      }
+    }
+
+    function openStudentLoginModal() {
+      document.getElementById('stuLoginName').value = '';
+      document.getElementById('stuLoginPhone').value = '';
+      openModal('modal-student-login');
+    }
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('stuLoginName').value.trim().toLowerCase();
+      const phone = document.getElementById('stuLoginPhone').value.trim();
+      const db = getDB();
+      const stu = db.students.find(s => s.name.trim().toLowerCase() === name && s.phone.trim() === phone);
+      if (stu) {
+        setSession({ role: 'student', studentId: stu.id });
+        closeModal('modal-student-login');
+        showView('student');
+      } else {
+        alert('Student not found! Please check your exact name and mobile number saved by the warden.');
+      }
+    }
+
+    // ---- Edit Homepage Info ----
+    function openEditHomeModal() {
+      const db = getDB();
+      document.getElementById('editHomeName').value = db.home.name;
+      document.getElementById('editHomeAddress').value = db.home.address;
+      document.getElementById('editHomeExtra').value = db.home.extra || '';
+      openModal('modal-edit-home');
+    }
+    function saveHomeInfo(e) {
+      e.preventDefault();
+      const db = getDB();
+      db.home.name = document.getElementById('editHomeName').value.trim();
+      db.home.address = document.getElementById('editHomeAddress').value.trim();
+      db.home.extra = document.getElementById('editHomeExtra').value.trim();
+      saveDB(db);
+      renderHomeInfo();
+      closeModal('modal-edit-home');
+    }
+
+    // ---- Warden Dashboard ----
+    function switchWardenTab(tab) {
+      document.querySelectorAll('.wtab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`wtab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.wtab-btn').forEach(btn => {
+        btn.classList.toggle('active-tab', btn.dataset.wtab === tab);
+      });
+    }
+
+    function renderWardenDashboard() {
+      const db = getDB();
+      let avail = 0, booked = 0;
+      db.rooms.forEach(r => r.beds.forEach(b => b.booked ? booked++ : avail++));
+      document.getElementById('statTotalStudents').textContent = db.students.length;
+      document.getElementById('statAvailBeds').textContent = avail;
+      document.getElementById('statBookedBeds').textContent = booked;
+      document.getElementById('statTotalNotices').textContent = db.notices.length;
+
+      // Active Students table (click name or History button to view payment history)
+      const stuBody = document.getElementById('wardenStudentsList');
+      stuBody.innerHTML = db.students.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3"><img src="${s.photo || DEFAULT_AVATAR(s.name)}" class="w-10 h-10 rounded-full object-cover border cursor-pointer" onclick="openStudentPaymentsModal('${s.id}')" /></td>
+          <td class="p-3 cursor-pointer" onclick="openStudentPaymentsModal('${s.id}')">
+            <div class="font-bold text-indigo-700 hover:underline">${s.name}</div>
+            <div class="text-xs text-slate-500">S/o ${s.father || '-'}</div>
+          </td>
+          <td class="p-3 font-medium">${s.phone}</td>
+          <td class="p-3 text-slate-600">${s.aadhaar || '-'}</td>
+          <td class="p-3"><span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-full">Room ${s.roomNo} • Bed ${s.bedNo}</span></td>
+          <td class="p-3 text-xs text-slate-600 max-w-[180px] truncate">${s.address || '-'}</td>
+          <td class="p-3 text-right space-x-1 whitespace-nowrap">
+            <button onclick="openStudentPaymentsModal('${s.id}')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 px-2.5 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-receipt"></i> Fees</button>
+            <button onclick="markStudentLeft('${s.id}')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-2.5 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-right-from-bracket"></i> Left</button>
+            <button onclick="openStudentModal('${s.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-pen"></i> Edit</button>
+            <button onclick="deleteStudent('${s.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-trash"></i> Delete</button>
+          </td>
+        </tr>
+      `).join('') || `<tr><td colspan="7" class="p-6 text-center text-slate-400">No active students added yet.</td></tr>`;
+
+      // Past Students table
+      const pastBody = document.getElementById('wardenPastStudentsList');
+      pastBody.innerHTML = (db.pastStudents || []).slice().reverse().map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3"><img src="${s.photo || DEFAULT_AVATAR(s.name)}" class="w-10 h-10 rounded-full object-cover border cursor-pointer" onclick="openStudentPaymentsModal('${s.id}')" /></td>
+          <td class="p-3 cursor-pointer" onclick="openStudentPaymentsModal('${s.id}')">
+            <div class="font-bold text-indigo-700 hover:underline">${s.name}</div>
+            <div class="text-xs text-slate-500">S/o ${s.father || '-'}</div>
+          </td>
+          <td class="p-3 font-medium">${s.phone}</td>
+          <td class="p-3"><span class="bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-full">Room ${s.roomNo} • Bed ${s.bedNo}</span></td>
+          <td class="p-3"><span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">${s.leftDate || '-'}</span></td>
+          <td class="p-3 text-xs text-slate-600 max-w-[180px] truncate">${s.address || '-'}</td>
+          <td class="p-3 text-right space-x-1 whitespace-nowrap">
+            <button onclick="openStudentPaymentsModal('${s.id}')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 px-2.5 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-receipt"></i> History</button>
+            <button onclick="deletePastStudent('${s.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('') || `<tr><td colspan="7" class="p-6 text-center text-slate-400">No past students yet.</td></tr>`;
+
+      // Rooms grid
+      const roomsGrid = document.getElementById('wardenRoomsGrid');
+      roomsGrid.innerHTML = db.rooms.map((r, rIdx) => `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex justify-between items-center mb-3">
+            <h4 class="font-extrabold text-indigo-900">Room ${r.roomNo}</h4>
+            <button onclick="deleteRoom(${rIdx})" class="text-rose-500 hover:text-rose-700 text-xs"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            ${r.beds.map((b, bIdx) => `
+              <button onclick="toggleBed(${rIdx}, ${bIdx})" class="p-2.5 rounded-xl border text-xs font-bold flex items-center justify-between transition ${b.booked ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}">
+                <span><i class="fa-solid fa-bed mr-1"></i>Bed ${b.bedNo}</span>
+                <span>${b.booked ? 'Booked' : 'Free'}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // Fee dropdown (active students)
+      const feeSel = document.getElementById('feeStudentId');
+      feeSel.innerHTML = db.students.map(s => `<option value="${s.id}">${s.name} (R-${s.roomNo})</option>`).join('');
+
+      // Fees list (shows both active and past students' names)
+      const feeBody = document.getElementById('wardenFeesList');
+      feeBody.innerHTML = db.fees.slice().reverse().map(f => {
+        const stu = db.students.find(s => s.id === f.studentId);
+        const pastStu = (db.pastStudents || []).find(s => s.id === f.studentId);
+        const label = stu ? stu.name : (pastStu ? `${pastStu.name} <span class="text-[10px] text-slate-400">(Left)</span>` : 'Removed Student');
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-semibold">${label}</td>
+            <td class="p-3">${f.month}</td>
+            <td class="p-3 font-bold">₹${f.amount}</td>
+            <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${f.status === 'Paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${f.status}</span></td>
+            <td class="p-3 text-xs text-slate-500">${f.date}</td>
+            <td class="p-3 text-right">
+              <button onclick="toggleFeeStatus('${f.id}')" class="text-indigo-600 hover:underline text-xs font-semibold mr-2">Mark ${f.status === 'Paid' ? 'Due' : 'Paid'}</button>
+              <button onclick="deleteFee('${f.id}')" class="text-rose-500 hover:text-rose-700 text-xs"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>`;
+      }).join('') || `<tr><td colspan="6" class="p-6 text-center text-slate-400">No fee records yet.</td></tr>`;
+
+      // Mess form
+      const messForm = document.getElementById('wardenMessForm');
+      messForm.innerHTML = Object.keys(db.mess).map(day => `
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
+          <label class="font-bold text-sm text-indigo-900">${day}</label>
+          <input data-day="${day}" value="${db.mess[day]}" class="mess-input sm:col-span-3 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+      `).join('');
+
+      // Notices list
+      const noticesList = document.getElementById('wardenNoticesList');
+      noticesList.innerHTML = db.notices.slice().reverse().map(n => `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex justify-between items-start gap-3">
+          <div>
+            <h4 class="font-bold text-slate-800">${n.title}</h4>
+            <p class="text-sm text-slate-600 mt-1">${n.body}</p>
+            <p class="text-[11px] text-slate-400 mt-2"><i class="fa-regular fa-clock mr-1"></i>${n.date}</p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="editNotice('${n.id}')" class="text-amber-600 hover:text-amber-800 text-sm"><i class="fa-solid fa-pen"></i></button>
+            <button onclick="deleteNotice('${n.id}')" class="text-rose-500 hover:text-rose-700 text-sm"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') || `<p class="text-center text-slate-400 py-6">No notices posted.</p>`;
+    }
+
+    // ---- Individual Student Payment History Modal ----
+    function openStudentPaymentsModal(stuId) {
+      const db = getDB();
+      const activeStu = db.students.find(s => s.id === stuId);
+      const pastStu = (db.pastStudents || []).find(s => s.id === stuId);
+      const stu = activeStu || pastStu;
+      if (!stu) return;
+
+      document.getElementById('payModalPhoto').src = stu.photo || DEFAULT_AVATAR(stu.name);
+      document.getElementById('payModalName').textContent = stu.name + (pastStu ? ' (Past Student)' : '');
+      document.getElementById('payModalSub').textContent = pastStu
+        ? `Last Room ${stu.roomNo} • Bed ${stu.bedNo} | Left on ${stu.leftDate || '-'}`
+        : `Room ${stu.roomNo} • Bed ${stu.bedNo} | ${stu.phone}`;
+
+      const stuFees = db.fees.filter(f => f.studentId === stuId).reverse();
+      let totalPaid = 0, totalDue = 0;
+      stuFees.forEach(f => {
+        if (f.status === 'Paid') totalPaid += Number(f.amount || 0);
+        else totalDue += Number(f.amount || 0);
+      });
+      document.getElementById('payModalTotalPaid').textContent = `₹${totalPaid}`;
+      document.getElementById('payModalTotalDue').textContent = `₹${totalDue}`;
+
+      document.getElementById('payModalBody').innerHTML = stuFees.map(f => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 font-semibold">${f.month}</td>
+          <td class="p-3 font-bold">₹${f.amount}</td>
+          <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${f.status === 'Paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${f.status}</span></td>
+          <td class="p-3 text-xs text-slate-500">${f.date}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="4" class="p-6 text-center text-slate-400">No payment records found for this student.</td></tr>`;
+
+      openModal('modal-student-payments');
+    }
+
+    // ---- Mark Student as Left (Free Bed & Move to Past Students) ----
+    function markStudentLeft(id) {
+      if (!confirm('Mark this student as Left? Their bed will become available again and their details & payment history will be saved under Past Students.')) return;
+      const db = getDB();
+      const idx = db.students.findIndex(s => s.id === id);
+      if (idx === -1) return;
+      const stu = db.students[idx];
+
+      // Free bed
+      const room = db.rooms.find(r => r.roomNo === stu.roomNo);
+      if (room) {
+        const bed = room.beds.find(b => Number(b.bedNo) === Number(stu.bedNo));
+        if (bed) bed.booked = false;
+      }
+
+      // Move to pastStudents with leftDate
+      if (!Array.isArray(db.pastStudents)) db.pastStudents = [];
+      const leftDate = new Date().toISOString().slice(0, 10);
+      db.pastStudents.push({ ...stu, leftDate });
+
+      // Remove from active students
+      db.students.splice(idx, 1);
+
+      saveDB(db);
+      renderWardenDashboard();
+    }
+
+    function deletePastStudent(id) {
+      if (!confirm('Permanently delete this past student record?')) return;
+      const db = getDB();
+      db.pastStudents = (db.pastStudents || []).filter(s => s.id !== id);
+      saveDB(db);
+      renderWardenDashboard();
+    }
+
+    // ---- Student CRUD with Smart Available Room/Bed Dropdown ----
+    function previewStuPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        tempStuPhoto = reader.result;
+        document.getElementById('stuPhotoPreview').src = tempStuPhoto;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openStudentModal(stuId = null) {
+      const db = getDB();
+      const stu = stuId ? db.students.find(s => s.id === stuId) : null;
+      document.getElementById('studentModalTitle').textContent = stu ? 'Edit Student Details' : 'Add New Student';
+      document.getElementById('editStuId').value = stu ? stu.id : '';
+      document.getElementById('stuName').value = stu ? stu.name : '';
+      document.getElementById('stuFather').value = stu ? (stu.father || '') : '';
+      document.getElementById('stuPhone').value = stu ? stu.phone : '';
+      document.getElementById('stuAadhaar').value = stu ? (stu.aadhaar || '') : '';
+      document.getElementById('stuAddress').value = stu ? (stu.address || '') : '';
+      document.getElementById('stuPhotoInput').value = '';
+      tempStuPhoto = stu ? (stu.photo || '') : '';
+      document.getElementById('stuPhotoPreview').src = tempStuPhoto || DEFAULT_AVATAR(stu ? stu.name : 'Student');
+
+      // Populate ONLY available unbooked beds (+ current bed if editing)
+      const sel = document.getElementById('stuRoomBed');
+      let options = '';
+      db.rooms.forEach(r => {
+        r.beds.forEach(b => {
+          const isCurrent = stu && stu.roomNo === r.roomNo && Number(stu.bedNo) === Number(b.bedNo);
+          if (!b.booked || isCurrent) {
+            options += `<option value="${r.roomNo}|${b.bedNo}" ${isCurrent ? 'selected' : ''}>Room ${r.roomNo} - Bed ${b.bedNo} ${isCurrent ? '(Current)' : '(Available)'}</option>`;
+          }
+        });
+      });
+      sel.innerHTML = options || `<option value="">No beds available! Add a room first.</option>`;
+      openModal('modal-student-form');
+    }
+
+    function saveStudent(e) {
+      e.preventDefault();
+      const roomBedVal = document.getElementById('stuRoomBed').value;
+      if (!roomBedVal) { alert('Please select an available room and bed.'); return; }
+      const [roomNo, bedNoStr] = roomBedVal.split('|');
+      const bedNo = Number(bedNoStr);
+
+      const db = getDB();
+      const editId = document.getElementById('editStuId').value;
+
+      if (editId) {
+        const idx = db.students.findIndex(s => s.id === editId);
+        if (idx !== -1) {
+          const old = db.students[idx];
+          // Free old bed
+          const oldRoom = db.rooms.find(r => r.roomNo === old.roomNo);
+          if (oldRoom) {
+            const ob = oldRoom.beds.find(b => Number(b.bedNo) === Number(old.bedNo));
+            if (ob) ob.booked = false;
+          }
+          // Update student
+          db.students[idx] = {
+            ...old,
+            name: document.getElementById('stuName').value.trim(),
+            father: document.getElementById('stuFather').value.trim(),
+            phone: document.getElementById('stuPhone').value.trim(),
+            aadhaar: document.getElementById('stuAadhaar').value.trim(),
+            address: document.getElementById('stuAddress').value.trim(),
+            roomNo, bedNo,
+            photo: tempStuPhoto || old.photo || ''
+          };
+        }
+      } else {
+        db.students.push({
+          id: 's' + Date.now(),
+          name: document.getElementById('stuName').value.trim(),
+          father: document.getElementById('stuFather').value.trim(),
+          phone: document.getElementById('stuPhone').value.trim(),
+          aadhaar: document.getElementById('stuAadhaar').value.trim(),
+          address: document.getElementById('stuAddress').value.trim(),
+          roomNo, bedNo,
+          photo: tempStuPhoto
+        });
+      }
+
+      // Book new bed
+      const newRoom = db.rooms.find(r => r.roomNo === roomNo);
+      if (newRoom) {
+        const nb = newRoom.beds.find(b => Number(b.bedNo) === bedNo);
+        if (nb) nb.booked = true;
+      }
+
+      saveDB(db);
+      closeModal('modal-student-form');
+      renderWardenDashboard();
+    }
+
+    function deleteStudent(id) {
+      if (!confirm('Delete this student? Their bed will be freed automatically.')) return;
+      const db = getDB();
+      const stu = db.students.find(s => s.id === id);
+      if (stu) {
+        const room = db.rooms.find(r => r.roomNo === stu.roomNo);
+        if (room) {
+          const bed = room.beds.find(b => Number(b.bedNo) === Number(stu.bedNo));
+          if (bed) bed.booked = false;
+        }
+      }
+      db.students = db.students.filter(s => s.id !== id);
+      saveDB(db);
+      renderWardenDashboard();
+    }
+
+    // ---- Room CRUD ----
+    function addRoom(e) {
+      e.preventDefault();
+      const roomNo = document.getElementById('newRoomNum').value.trim();
+      const bedCount = Number(document.getElementById('newRoomBeds').value);
+      const db = getDB();
+      if (db.rooms.some(r => r.roomNo === roomNo)) { alert('Room already exists!'); return; }
+      const beds = Array.from({ length: bedCount }, (_, i) => ({ bedNo: i + 1, booked: false }));
+      db.rooms.push({ roomNo, beds });
+      saveDB(db);
+      document.getElementById('newRoomNum').value = '';
+      renderWardenDashboard();
+    }
+    function toggleBed(rIdx, bIdx) {
+      const db = getDB();
+      db.rooms[rIdx].beds[bIdx].booked = !db.rooms[rIdx].beds[bIdx].booked;
+      saveDB(db);
+      renderWardenDashboard();
+    }
+    function deleteRoom(rIdx) {
+      if (!confirm('Delete this room?')) return;
+      const db = getDB();
+      db.rooms.splice(rIdx, 1);
+      saveDB(db);
+      renderWardenDashboard();
+    }
+
+    // ---- Fees CRUD ----
+    function saveFeeRecord(e) {
+      e.preventDefault();
+      const db = getDB();
+      db.fees.push({
+        id: 'f' + Date.now(),
+        studentId: document.getElementById('feeStudentId').value,
+        month: document.getElementById('feeMonth').value,
+        amount: Number(document.getElementById('feeAmount').value),
+        status: document.getElementById('feeStatus').value,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveDB(db);
+      renderWardenDashboard();
+    }
+    function toggleFeeStatus(id) {
+      const db = getDB();
+      const f = db.fees.find(x => x.id === id);
+      if (f) f.status = f.status === 'Paid' ? 'Due' : 'Paid';
+      saveDB(db);
+      renderWardenDashboard();
+    }
+    function deleteFee(id) {
+      const db = getDB();
+      db.fees = db.fees.filter(x => x.id !== id);
+      saveDB(db);
+      renderWardenDashboard();
+    }
+
+    // ---- Mess Menu ----
+    function saveMessMenu() {
+      const db = getDB();
+      document.querySelectorAll('.mess-input').forEach(inp => {
+        db.mess[inp.dataset.day] = inp.value.trim();
+      });
+      saveDB(db);
+      alert('Mess menu updated successfully!');
+    }
+
+    // ---- Notices ----
+    function saveNotice(e) {
+      e.preventDefault();
+      const db = getDB();
+      const editId = document.getElementById('editNoticeId').value;
+      const title = document.getElementById('noticeTitle').value.trim();
+      const body = document.getElementById('noticeBody').value.trim();
+      if (editId) {
+        const n = db.notices.find(x => x.id === editId);
+        if (n) { n.title = title; n.body = body; }
+      } else {
+        db.notices.push({ id: 'n' + Date.now(), title, body, date: new Date().toISOString().slice(0, 10) });
+      }
+      saveDB(db);
+      resetNoticeForm();
+      renderWardenDashboard();
+    }
+    function editNotice(id) {
+      const db = getDB();
+      const n = db.notices.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById('editNoticeId').value = n.id;
+      document.getElementById('noticeTitle').value = n.title;
+      document.getElementById('noticeBody').value = n.body;
+      document.getElementById('noticeFormTitle').textContent = 'Edit Notice';
+    }
+    function resetNoticeForm() {
+      document.getElementById('editNoticeId').value = '';
+      document.getElementById('noticeTitle').value = '';
+      document.getElementById('noticeBody').value = '';
+      document.getElementById('noticeFormTitle').textContent = 'Post New Notice';
+    }
+    function deleteNotice(id) {
+      if (!confirm('Delete this notice?')) return;
+      const db = getDB();
+      db.notices = db.notices.filter(x => x.id !== id);
+      saveDB(db);
+      renderWardenDashboard();
+    }
+
+    // ---- Student Dashboard ----
+    function switchStudentTab(tab) {
+      document.querySelectorAll('.stab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`stab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.stab-btn').forEach(btn => {
+        btn.classList.toggle('active-tab', btn.dataset.stab === tab);
+      });
+    }
+
+    function renderStudentDashboard() {
+      const s = getSession();
+      const db = getDB();
+      const stu = db.students.find(x => x.id === s.studentId);
+      if (!stu) { logout(); return; }
+
+      document.getElementById('stuDashPhoto').src = stu.photo || DEFAULT_AVATAR(stu.name);
+      document.getElementById('stuDashName').textContent = stu.name;
+      document.getElementById('stuDashSub').textContent = `Room ${stu.roomNo} • Bed ${stu.bedNo} | ${stu.phone}`;
+
+      document.getElementById('stuProfileCard').innerHTML = `
+        <div><p class="text-xs text-slate-400 font-semibold uppercase">Full Name</p><p class="font-bold">${stu.name}</p></div>
+        <div><p class="text-xs text-slate-400 font-semibold uppercase">Father's Name</p><p class="font-bold">${stu.father || '-'}</p></div>
+        <div><p class="text-xs text-slate-400 font-semibold uppercase">Mobile Number</p><p class="font-bold">${stu.phone}</p></div>
+        <div><p class="text-xs text-slate-400 font-semibold uppercase">Aadhaar Number</p><p class="font-bold">${stu.aadhaar || '-'}</p></div>
+        <div><p class="text-xs text-slate-400 font-semibold uppercase">Assigned Room / Bed</p><p class="font-bold text-indigo-700">Room ${stu.roomNo} • Bed ${stu.bedNo}</p></div>
+        <div><p class="text-xs text-slate-400 font-semibold uppercase">Home Address</p><p class="font-bold">${stu.address || '-'}</p></div>
+      `;
+
+      document.getElementById('stuRoomsGrid').innerHTML = db.rooms.map(r => `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <h4 class="font-extrabold text-indigo-900 mb-3">Room ${r.roomNo}</h4>
+          <div class="grid grid-cols-2 gap-2">
+            ${r.beds.map(b => `
+              <div class="p-2 rounded-xl border text-xs font-bold flex items-center justify-between ${b.booked ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}">
+                <span>Bed ${b.bedNo}</span>
+                <span>${b.booked ? 'Booked' : 'Available'}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('stuMessList').innerHTML = Object.entries(db.mess).map(([day, menu]) => `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <h4 class="font-bold text-indigo-700 mb-1">${day}</h4>
+          <p class="text-sm text-slate-600">${menu}</p>
+        </div>
+      `).join('');
+
+      const myFees = db.fees.filter(f => f.studentId === stu.id).reverse();
+      document.getElementById('stuFeesList').innerHTML = myFees.map(f => `
+        <tr>
+          <td class="p-3 font-semibold">${f.month}</td>
+          <td class="p-3 font-bold">₹${f.amount}</td>
+          <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${f.status === 'Paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${f.status}</span></td>
+          <td class="p-3 text-xs text-slate-500">${f.date}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="4" class="p-6 text-center text-slate-400">No payment history yet.</td></tr>`;
+
+      document.getElementById('stuNoticesList').innerHTML = db.notices.slice().reverse().map(n => `
+        <div class="bg-white rounded-2xl shadow-sm border-l-4 border-amber-400 p-4">
+          <h4 class="font-bold text-slate-800">${n.title}</h4>
+          <p class="text-sm text-slate-600 mt-1">${n.body}</p>
+          <p class="text-[11px] text-slate-400 mt-2"><i class="fa-regular fa-clock mr-1"></i>${n.date}</p>
+        </div>
+      `).join('') || `<p class="text-center text-slate-400 py-6">No notices available.</p>`;
+    }
+
+    // ---- PWA Service Worker & Install Prompt ----
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW error:', err));
+      });
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').classList.remove('hidden');
+      const hBtn = document.getElementById('headerInstallBtn');
+      hBtn.classList.remove('hidden');
+      hBtn.classList.add('inline-flex');
+    });
+
+    async function triggerInstall() {
+      if (!deferredPrompt) return;
+      document.getElementById('installBanner').classList.add('hidden');
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    }
+    document.getElementById('installAppBtn').addEventListener('click', triggerInstall);
+
+    // ---- Init ----
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHomeInfo();
+      const s = getSession();
+      if (s?.role === 'warden') showView('warden');
+      else if (s?.role === 'student') showView('student');
+      else showView('home');
+    });
+  </script>
+</body>
+</html>
